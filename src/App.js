@@ -1,3 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Play, Heart, Music, Library as LibraryIcon, MoreVertical, ChevronLeft, Pause, History, X, Download, Zap, Trash2, Menu, Plus, Upload, User, Lock } from 'lucide-react';
 import axios from 'axios';
