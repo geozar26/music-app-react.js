@@ -19,7 +19,13 @@ const MusicApp = () => {
     const [shouldShowSuggestions, setShouldShowSuggestions] = useState(true);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [isLoginOpen, setIsLoginOpen] = useState(false);
+    const [isUploadOpen, setIsUploadOpen] = useState(false); // New state for upload modal
     const [deferredPrompt, setDeferredPrompt] = useState(null);
+
+    // Form states for the upload
+    const [uploadTitle, setUploadTitle] = useState('');
+    const [uploadArtist, setUploadArtist] = useState('');
+    const [selectedFile, setSelectedFile] = useState(null);
 
     const audioRef = useRef(new Audio());
     const searchRef = useRef(null);
@@ -197,6 +203,28 @@ const MusicApp = () => {
         setIsSidebarOpen(false);
     };
 
+    const handleFileChange = (e) => {
+        if (e.target.files.length > 0) {
+            setSelectedFile(e.target.files[0]);
+        }
+    };
+
+    const handleUploadSubmit = (e) => {
+        e.preventDefault();
+        if (!uploadTitle || !uploadArtist || !selectedFile) {
+            alert("Παρακαλώ συμπληρώστε όλα τα πεδία και επιλέξτε ένα αρχείο ήχου.");
+            return;
+        }
+        // Εδώ μπαίνει η λογική του δικού σου backend API για το ανέβασμα
+        alert(`Επιτυχές ανέβασμα! \nΤίτλος: ${uploadTitle} \nΚαλλιτέχνης: ${uploadArtist} \nΑρχείο: ${selectedFile.name}`);
+        
+        // Καθαρισμός φορμών και κλείσιμο παραθύρου
+        setUploadTitle('');
+        setUploadArtist('');
+        setSelectedFile(null);
+        setIsUploadOpen(false);
+    };
+
     const currentList = view === 'library' ? favorites : tracks;
 
     return (
@@ -206,11 +234,11 @@ const MusicApp = () => {
             {isLoginOpen && (
                 <div 
                     className="fixed inset-0 bg-black/60 backdrop-blur-xl z-[1000] flex items-center justify-center p-4 transition-all duration-300"
-                    onClick={() => setIsLoginOpen(false)} // Closes on background click
+                    onClick={() => setIsLoginOpen(false)}
                 >
                     <div 
                         className="bg-[#0a0a0a] w-full max-w-md rounded-[2.5rem] border border-white/10 p-8 relative shadow-2xl animate-in fade-in zoom-in duration-300"
-                        onClick={(e) => e.stopPropagation()} // Prevents closing when clicking inside the form
+                        onClick={(e) => e.stopPropagation()}
                     >
                         <button onClick={() => setIsLoginOpen(false)} className="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">
                             <X size={24} />
@@ -236,6 +264,75 @@ const MusicApp = () => {
                             
                             <button className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px] uppercase tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
                                 Log In
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* UPLOAD MUSIC MODAL WITH CLICK-OUTSIDE TO CLOSE */}
+            {isUploadOpen && (
+                <div 
+                    className="fixed inset-0 bg-black/60 backdrop-blur-xl z-[1000] flex items-center justify-center p-4 transition-all duration-300"
+                    onClick={() => setIsUploadOpen(false)}
+                >
+                    <div 
+                        className="bg-[#0a0a0a] w-full max-w-md rounded-[2.5rem] border border-white/10 p-8 relative shadow-2xl animate-in fade-in zoom-in duration-300"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button onClick={() => setIsUploadOpen(false)} className="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">
+                            <X size={24} />
+                        </button>
+                        
+                        <div className="text-center mb-6">
+                            <div className="w-16 h-16 bg-[#6366f1]/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#6366f1]/30 shadow-lg">
+                                <Upload size={32} className="text-[#6366f1]" />
+                            </div>
+                            <h2 className="text-2xl font-black italic uppercase tracking-tighter">Upload Music</h2>
+                            <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-2">Publish your own tracks</p>
+                        </div>
+
+                        <form className="space-y-4" onSubmit={handleUploadSubmit}>
+                            <div>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest uppercase mb-2">Track Title</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="E.G. NEON LIGHTS" 
+                                    value={uploadTitle}
+                                    onChange={(e) => setUploadTitle(e.target.value)}
+                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase" 
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest uppercase mb-2">Artist Name</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="YOUR ARTIST NAME" 
+                                    value={uploadArtist}
+                                    onChange={(e) => setUploadArtist(e.target.value)}
+                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase" 
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest uppercase mb-2">Audio File</label>
+                                <label className="group flex flex-col items-center justify-center w-full h-32 bg-white/5 border-2 border-dashed border-white/10 hover:border-[#6366f1]/50 rounded-2xl cursor-pointer p-4 transition-all text-center">
+                                    <Music size={24} className="text-zinc-500 group-hover:text-[#6366f1] mb-2 transition-colors" />
+                                    <span className="text-[10px] font-bold tracking-wider uppercase text-zinc-400 group-hover:text-white transition-colors truncate max-w-full">
+                                        {selectedFile ? selectedFile.name : "Select or Drop Audio (MP3, WAV)"}
+                                    </span>
+                                    <input 
+                                        type="file" 
+                                        accept="audio/*" 
+                                        onChange={handleFileChange} 
+                                        className="hidden" 
+                                    />
+                                </label>
+                            </div>
+                            
+                            <button type="submit" className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px] uppercase tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
+                                Share Track
                             </button>
                         </form>
                     </div>
@@ -303,7 +400,8 @@ const MusicApp = () => {
                             </div>
                         </button>
 
-                        <button className="group flex items-center gap-3 w-full bg-[#6366f1] hover:bg-[#4f46e5] p-3 rounded-xl transition-all duration-300 shadow-lg shadow-[#6366f1]/20">
+                        {/* Upload Music Button connects to Modal */}
+                        <button onClick={() => { setIsUploadOpen(true); setIsSidebarOpen(false); }} className="group flex items-center gap-3 w-full bg-[#6366f1] hover:bg-[#4f46e5] p-3 rounded-xl transition-all duration-300 shadow-lg shadow-[#6366f1]/20">
                             <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-white">
                                 <Upload size={16} />
                             </div>
@@ -371,12 +469,10 @@ const MusicApp = () => {
                                 <ChevronLeft size={28} strokeWidth={3} />
                             </button>
                         )}
-                        {/* ALIGNED HEADER TITLE */}
                         <h2 className="text-[40px] md:text-[60px] font-black italic tracking-tighter capitalize leading-none">
                             {view === 'library' ? 'My Library' : view === 'history' ? 'History' : 'Discover'}
                         </h2>
                         
-                        {/* ONLY SHOW CLEAR ALL ON LIBRARY */}
                         {view === 'library' && favorites.length > 0 && (
                             <button onClick={clearLibrary} className="flex items-center gap-2 px-4 py-2 bg-[#6366f1]/10 text-[#6366f1] rounded-full border border-[#6366f1]/20 text-[10px] font-black uppercase mb-1 md:mb-2 transition-transform hover:scale-105 active:scale-95">
                                 <Trash2 size={14} /> CLEAR ALL
@@ -428,7 +524,7 @@ const MusicApp = () => {
                                         <div className="flex flex-col items-center gap-3">
                                             <Heart size={18} onClick={(e) => { e.stopPropagation(); toggleFavorite(track); }} className={`cursor-pointer transition-colors ${favorites.some(f => f.id === track.id) ? "text-[#6366f1] fill-[#6366f1]" : "text-zinc-700 hover:text-white"}`} />
                                             <button onClick={(e) => { e.stopPropagation(); setActiveMenu(activeMenu === track.id ? null : track.id); }} className="text-zinc-700 hover:text-white">
-                                                < MoreVertical size={18} />
+                                                <MoreVertical size={18} />
                                             </button>
                                         </div>
                                     </div>
