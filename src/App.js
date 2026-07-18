@@ -87,7 +87,7 @@ const MusicApp = () => {
                 window.removeEventListener('touchend', onMouseUp);
             };
         }
-    }, [isDragging]);
+    }, [isDragging, handleScrub]);
 
     useEffect(() => {
         const handleClickOutside = (e) => {
