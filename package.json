@@ -2,7 +2,6 @@
   "name": "my-music-app",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://geozar26.github.io/music-app-react.js",
   "dependencies": {
     "autoprefixer": "^10.4.16",
     "axios": "^1.13.4",
