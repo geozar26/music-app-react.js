@@ -2,6 +2,7 @@
   "name": "my-music-app",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://geozar26.github.io/music-app-react.js",
   "dependencies": {
     "autoprefixer": "^10.4.16",
     "axios": "^1.13.4",
@@ -17,7 +18,9 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "CI=false react-scripts build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "build": "react-scripts build",
     "test": "echo 'No tests for now'",
     "eject": "react-scripts eject"
   },
@@ -38,5 +41,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
