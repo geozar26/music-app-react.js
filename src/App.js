@@ -251,8 +251,8 @@ const MusicApp = () => {
                             <div className="w-16 h-16 bg-[#6366f1] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#6366f1]/20">
                                 <Music size={32} className="text-white" />
                             </div>
-                            <h2 className="text-2xl font-black italic uppercase tracking-tighter">Welcome Back</h2>
-                            <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-2">Enter your credentials</p>
+                            <h2 className="text-2xl font-black italic tracking-tighter">Welcome Back</h2>
+                            <p className="text-zinc-500 text-[10px] font-bold tracking-[0.2em] mt-2">Enter your credentials</p>
                         </div>
 
                         <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
@@ -265,7 +265,7 @@ const MusicApp = () => {
                                 <input type="password" placeholder="PASSWORD" className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase" />
                             </div>
                             
-                            <button className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px] uppercase tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
+                            <button className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px]  tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
                                 Log In
                             </button>
                         </form>
@@ -291,13 +291,13 @@ const MusicApp = () => {
                             <div className="w-16 h-16 bg-[#6366f1]/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#6366f1]/30 shadow-lg">
                                 <Upload size={32} className="text-[#6366f1]" />
                             </div>
-                            <h2 className="text-2xl font-black italic uppercase tracking-tighter">Upload Music</h2>
-                            <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-2">Publish your own tracks</p>
+                            <h2 className="text-2xl font-black italic tracking-tighter">Upload Music</h2>
+                            <p className="text-zinc-500 text-[10px] font-bold tracking-[0.2em] mt-2">Publish your own tracks</p>
                         </div>
 
                         <form className="space-y-4" onSubmit={handleUploadSubmit}>
                             <div>
-                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest uppercase mb-2">Track Title</label>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest mb-2">Track Title</label>
                                 <input 
                                     type="text" 
                                     placeholder="E.G. NEON LIGHTS" 
@@ -308,7 +308,7 @@ const MusicApp = () => {
                             </div>
 
                             <div>
-                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest uppercase mb-2">Artist Name</label>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest  mb-2">Artist Name</label>
                                 <input 
                                     type="text" 
                                     placeholder="YOUR ARTIST NAME" 
@@ -319,10 +319,10 @@ const MusicApp = () => {
                             </div>
 
                             <div>
-                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest uppercase mb-2">Audio File</label>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest  mb-2">Audio File</label>
                                 <label className="group flex flex-col items-center justify-center w-full h-32 bg-white/5 border-2 border-dashed border-white/10 hover:border-[#6366f1]/50 rounded-2xl cursor-pointer p-4 transition-all text-center">
                                     <Music size={24} className="text-zinc-500 group-hover:text-[#6366f1] mb-2 transition-colors" />
-                                    <span className="text-[10px] font-bold tracking-wider uppercase text-zinc-400 group-hover:text-white transition-colors truncate max-w-full">
+                                    <span className="text-[10px] font-bold tracking-wider  text-zinc-400 group-hover:text-white transition-colors truncate max-w-full">
                                         {selectedFile ? selectedFile.name : "Select or Drop Audio (MP3, WAV)"}
                                     </span>
                                     <input 
@@ -334,7 +334,7 @@ const MusicApp = () => {
                                 </label>
                             </div>
                             
-                            <button type="submit" className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px] uppercase tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
+                            <button type="submit" className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px]  tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
                                 Share Track
                             </button>
                         </form>
@@ -351,7 +351,7 @@ const MusicApp = () => {
                 <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-2 cursor-pointer" onClick={() => handleNavClick('discover')}>
                         <Music size={24} className="text-[#6366f1]" />
-                        <span className="font-black text-xl italic tracking-tighter uppercase">Beatstream</span>
+                        <span className="font-black text-xl italic tracking-tighter ">Beatstream</span>
                     </div>
                     <button className="md:hidden text-zinc-400 hover:text-white" onClick={() => setIsSidebarOpen(false)}>
                         <X size={24} />
@@ -361,11 +361,11 @@ const MusicApp = () => {
                 <nav className="flex flex-col gap-4 flex-1">
                     <button onClick={() => handleNavClick('library')} className={`flex items-center gap-3 transition-colors ${view === 'library' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}>
                         <LibraryIcon size={16} />
-                        <span className="font-bold text-[13px] tracking-widest uppercase">Library</span>
+                        <span className="font-bold text-[13px] tracking-widest ">Library</span>
                     </button>
                     <button onClick={() => handleNavClick('history')} className={`flex items-center gap-3 transition-colors ${view === 'history' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}>
                         <History size={16} />
-                        <span className="font-bold text-[13px] tracking-widest uppercase">History</span>
+                        <span className="font-bold text-[13px] tracking-widest">History</span>
                     </button>
                     
                     <button onClick={() => handleNavClick('discover')} className="mt-2 flex items-center justify-center gap-2 bg-white text-black py-2.5 px-6 rounded-xl font-black text-[11px] uppercase tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300">
@@ -374,7 +374,7 @@ const MusicApp = () => {
 
                     <div className="mt-6 mb-3 px-1">
                         <div className="flex items-center gap-3">
-                            <span className="text-[10px] font-black text-white uppercase tracking-[0.3em]">Quick Access</span>
+                            <span className="text-[10px] font-black text-white tracking-[0.3em]">Quick Access</span>
                             <div className="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent"></div>
                         </div>
                     </div>
@@ -388,7 +388,7 @@ const MusicApp = () => {
                         ].map((cat) => (
                             <div key={cat.name} onClick={() => handleSearch(null, cat.query)} className="group relative h-20 rounded-xl overflow-hidden cursor-pointer border border-white/5 hover:border-[#6366f1]/50 transition-all duration-300">
                                 <img src={cat.img} className={`w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ${cat.filter}`} alt={cat.name} />
-                                <span className="absolute top-2 left-2 text-[9px] font-black uppercase tracking-tight text-white drop-shadow-xl">{cat.name}</span>
+                                <span className="absolute top-2 left-2 text-[9px] font-black tracking-tight text-white drop-shadow-xl">{cat.name}</span>
                             </div>
                         ))}
                     </div>
@@ -399,7 +399,7 @@ const MusicApp = () => {
                                 <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-400 group-hover:bg-zinc-700 group-hover:text-white transition-colors">
                                     <Plus size={16} />
                                 </div>
-                                <span className="text-[11px] font-black uppercase tracking-[0.15em] text-zinc-300 group-hover:text-white">Playlists</span>
+                                <span className="text-[11px] font-black  tracking-[0.15em] text-zinc-300 group-hover:text-white">Playlists</span>
                             </div>
                         </button>
 
@@ -408,7 +408,7 @@ const MusicApp = () => {
                             <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-white">
                                 <Upload size={16} />
                             </div>
-                            <span className="text-[11px] font-black uppercase tracking-[0.15em] text-white">Upload Music</span>
+                            <span className="text-[11px] font-black  tracking-[0.15em] text-white">Upload Music</span>
                         </button>
                     </div>
                 </nav>
@@ -444,7 +444,7 @@ const MusicApp = () => {
                                         <img src={track.album.cover_small} className="w-10 h-10 rounded-lg" alt="" />
                                         <div className="flex flex-col text-left">
                                             <span className="text-sm font-black text-white">{track.title}</span>
-                                            <span className="text-[10px] font-bold text-zinc-500 uppercase">{track.artist.name}</span>
+                                            <span className="text-[10px] font-bold text-zinc-500 ">{track.artist.name}</span>
                                         </div>
                                     </div>
                                 ))}
@@ -453,13 +453,13 @@ const MusicApp = () => {
                     </div>
 
                     <div className="flex items-center gap-2 md:gap-8 shrink-0 px-1">
-                        <button onClick={handleInstallClick} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px] uppercase tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
+                        <button onClick={handleInstallClick} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px]  tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
                             Install
                         </button>
-                        <button onClick={() => setIsLoginOpen(true)} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px] uppercase tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
+                        <button onClick={() => setIsLoginOpen(true)} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px]  tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
                             Log In
                         </button>
-                        <button className="bg-white text-black px-3 md:px-6 py-1.5 md:py-2 rounded-full font-black text-[9px] md:text-[11px] hover:bg-[#6366f1] hover:text-white transition-all uppercase tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
+                        <button className="bg-white text-black px-3 md:px-6 py-1.5 md:py-2 rounded-full font-black text-[9px] md:text-[11px] hover:bg-[#6366f1] hover:text-white transition-all tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
                             Sign Up
                         </button>
                     </div>
@@ -522,7 +522,7 @@ const MusicApp = () => {
                                     <div className="flex justify-between items-start px-1">
                                         <div className="truncate text-left flex-1">
                                             <h3 className="font-black truncate text-sm text-white mb-1">{track.title}</h3>
-                                            <p className="text-[10px] text-zinc-500 uppercase font-black tracking-widest">{track.artist?.name}</p>
+                                            <p className="text-[10px] text-zinc-500  font-black tracking-widest">{track.artist?.name}</p>
                                         </div>
                                         <div className="flex flex-col items-center gap-3">
                                             <Heart size={18} onClick={(e) => { e.stopPropagation(); toggleFavorite(track); }} className={`cursor-pointer transition-colors ${favorites.some(f => f.id === track.id) ? "text-[#6366f1] fill-[#6366f1]" : "text-zinc-700 hover:text-white"}`} />
@@ -536,7 +536,7 @@ const MusicApp = () => {
                                         <div className="absolute top-[70%] right-4 w-40 bg-[#0a0a0a] border border-white/10 rounded-2xl p-2 z-[150] shadow-2xl animate-in fade-in zoom-in duration-200">
                                             <button className="w-full flex items-center gap-3 px-3 py-2 hover:bg-white/5 rounded-xl text-[11px] font-black text-zinc-400 hover:text-white transition-all uppercase tracking-widest"><Download size={14} /> Download</button>
                                             <div className="h-[1px] bg-white/5 my-1" />
-                                            <div className="px-3 py-1 text-[9px] font-black text-[#6366f1] uppercase tracking-[0.2em]">Speed</div>
+                                            <div className="px-3 py-1 text-[9px] font-black text-[#6366f1] tracking-[0.2em]">Speed</div>
                                             <div className="flex gap-1 px-2 pb-1">
                                                 {[0.5, 1, 1.5].map(s => (
                                                     <button key={s} onClick={() => changeSpeed(s)} className={`flex-1 py-1 rounded-lg text-[10px] font-black ${playbackRate === s ? 'bg-[#6366f1] text-white' : 'bg-white/5 text-zinc-600'}`}>{s}x</button>
@@ -557,7 +557,7 @@ const MusicApp = () => {
                             <img src={playingTrack.album?.cover_small} className="w-12 h-12 md:w-14 md:h-14 rounded-2xl shrink-0 shadow-lg" alt="" />
                             <div className="truncate text-left hidden sm:block">
                                 <h4 className="text-sm font-black text-white truncate">{playingTrack.title}</h4>
-                                <p className="text-[10px] text-zinc-500 uppercase font-black tracking-widest truncate">{playingTrack.artist?.name}</p>
+                                <p className="text-[10px] text-zinc-500 font-black tracking-widest truncate">{playingTrack.artist?.name}</p>
                             </div>
                         </div>
 
