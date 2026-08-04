@@ -532,17 +532,24 @@ const MusicApp = () => {
                                         </div>
                                     </div>
 
-                                    {activeMenu === track.id && (
-                                        <div className="absolute top-[70%] right-4 w-40 bg-[#0a0a0a] border border-white/10 rounded-2xl p-2 z-[150] shadow-2xl animate-in fade-in zoom-in duration-200">
-                                            <button className="w-full flex items-center gap-3 px-3 py-2 hover:bg-white/5 rounded-xl text-[11px] font-black text-zinc-400 hover:text-white transition-all uppercase tracking-widest"><Download size={14} /> Download</button>
-                                            <div className="h-[1px] bg-white/5 my-1" />
-                                            <div className="px-3 py-1 text-[9px] font-black text-[#6366f1] tracking-[0.2em]">Speed</div>
-                                            <div className="flex gap-1 px-2 pb-1">
-                                                {[0.5, 1, 1.5].map(s => (
-                                                    <button key={s} onClick={() => changeSpeed(s)} className={`flex-1 py-1 rounded-lg text-[10px] font-black ${playbackRate === s ? 'bg-[#6366f1] text-white' : 'bg-white/5 text-zinc-600'}`}>{s}x</button>
-                                                ))}
-                                            </div>
-                                        </div>
+                                  {activeMenu === track.id && (
+    <div className="absolute top-[70%] right-4 w-40 bg-[#0a0a0a] border border-white/10 rounded-2xl p-2 z-[150] shadow-2xl animate-in fade-in zoom-in duration-200">
+        <button>
+            ...
+        </button>
+
+        <div className="h-[1px] bg-white/5 my-1" />
+
+        <div>
+            Speed
+        </div>
+
+        <div>
+            {[0.5, 1, 1.5].map(...)}
+        </div>
+    </div>
+)}
+
                                     )}
                                 </div>
                             ))}
