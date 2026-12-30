@@ -1,9 +1,33 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Play, Heart, Music, Library as LibraryIcon, MoreVertical, ChevronLeft, Pause, History, X, Download, Zap, Trash2, Menu, Plus, Upload, User, Lock } from 'lucide-react';
+import {
+    Search,
+    Play,
+    Heart,
+    Music,
+    Library as LibraryIcon,
+    MoreVertical,
+    ChevronLeft,
+    Pause,
+    History,
+    X,
+    Download,
+    Zap,
+    Trash2,
+    Menu,
+    Plus,
+    Upload,
+    User,
+    Lock
+} from 'lucide-react';
 import axios from 'axios';
+
+// The API key stays on the server in Vercel's RAPIDAPI_KEY environment variable.
+const fetchDeezer = (query) =>
+    axios.get('/api/deezer', {
+        params: { q: query }
+    });
 
 const MusicApp = () => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -33,13 +57,6 @@ const MusicApp = () => {
     const audioRef = useRef(new Audio());
     const searchRef = useRef(null);
     const progressBarRef = useRef(null);
-
-    const API_CONFIG = {
-        headers: {
-            'x-rapidapi-key': '84e121a50dmsh4650b0d1f6e44fep1ebe78jsn56932706b2b1',
-            'x-rapidapi-host': 'deezerdevs-deezer.p.rapidapi.com'
-        }
-    };
 
     useEffect(() => {
         const handleBeforeInstallPrompt = (e) => {
@@ -106,10 +123,14 @@ const MusicApp = () => {
         const fetchSuggestions = async () => {
             if (searchQuery.trim().length > 0 && shouldShowSuggestions) {
                 try {
-                    const res = await axios.get(`https://deezerdevs-deezer.p.rapidapi.com/search?q=${searchQuery}`, API_CONFIG);
+                    const res = await fetchDeezer(searchQuery);
                     setSuggestions(res.data.data?.slice(0, 6) || []);
-                } catch (err) { console.error(err); }
-            } else { setSuggestions([]); }
+                } catch (err) {
+                    console.error(err);
+                }
+            } else {
+                setSuggestions([]);
+            }
         };
         const timeoutId = setTimeout(fetchSuggestions, 200);
         return () => clearTimeout(timeoutId);
@@ -121,8 +142,11 @@ const MusicApp = () => {
         setFavorites(savedFavs);
         setSearchHistory(savedHist);
         fetchTrending();
+
         const audio = audioRef.current;
-        const updateTime = () => { if (!isDragging) setCurrentTime(audio.currentTime); };
+        const updateTime = () => {
+            if (!isDragging) setCurrentTime(audio.currentTime);
+        };
         const updateDuration = () => setDuration(audio.duration || 0);
         audio.addEventListener('timeupdate', updateTime);
         audio.addEventListener('loadedmetadata', updateDuration);
@@ -153,9 +177,11 @@ const MusicApp = () => {
 
     const fetchTrending = async () => {
         try {
-            const res = await axios.get(`https://deezerdevs-deezer.p.rapidapi.com/search?q=trending`, API_CONFIG);
+            const res = await fetchDeezer('trending');
             setTracks(res.data.data || []);
-        } catch (err) { console.error(err); }
+        } catch (err) {
+            console.error(err);
+        }
     };
 
     const handleSearch = async (e, queryOverride) => {
@@ -166,14 +192,16 @@ const MusicApp = () => {
         setSuggestions([]);
         setIsSidebarOpen(false);
         try {
-            const res = await axios.get(`https://deezerdevs-deezer.p.rapidapi.com/search?q=${q}`, API_CONFIG);
+            const res = await fetchDeezer(q);
             setTracks(res.data.data || []);
             setView('discover');
             const updatedHistory = [q, ...searchHistory.filter(h => h !== q)].slice(0, 15);
             setSearchHistory(updatedHistory);
             localStorage.setItem('beatstream_history', JSON.stringify(updatedHistory));
             setSearchQuery(q);
-        } catch (err) { console.error(err); }
+        } catch (err) {
+            console.error(err);
+        }
     };
 
     const removeHistoryItem = (e, itemToRemove) => {
@@ -220,7 +248,7 @@ const MusicApp = () => {
         }
         // Εδώ μπαίνει η λογική του δικού σου backend API για το ανέβασμα
         alert(`Επιτυχές ανέβασμα! \nΤίτλος: ${uploadTitle} \nΚαλλιτέχνης: ${uploadArtist} \nΑρχείο: ${selectedFile.name}`);
-        
+
         // Καθαρισμός φορμών και κλείσιμο παραθύρου
         setUploadTitle('');
         setUploadArtist('');
@@ -232,21 +260,21 @@ const MusicApp = () => {
 
     return (
         <div className="flex w-full min-h-screen bg-[#020205] text-white font-sans select-none overflow-x-hidden" onClick={() => setActiveMenu(null)}>
-            
+
             {/* LOGIN MODAL WITH CLICK-OUTSIDE TO CLOSE */}
             {isLoginOpen && (
-                <div 
+                <div
                     className="fixed inset-0 bg-black/60 backdrop-blur-xl z-[1000] flex items-center justify-center p-4 transition-all duration-300"
                     onClick={() => setIsLoginOpen(false)}
                 >
-                    <div 
+                    <div
                         className="bg-[#0a0a0a] w-full max-w-md rounded-[2.5rem] border border-white/10 p-8 relative shadow-2xl animate-in fade-in zoom-in duration-300"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button onClick={() => setIsLoginOpen(false)} className="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">
                             <X size={24} />
                         </button>
-                        
+
                         <div className="text-center mb-8">
                             <div className="w-16 h-16 bg-[#6366f1] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#6366f1]/20">
                                 <Music size={32} className="text-white" />
@@ -264,8 +292,8 @@ const MusicApp = () => {
                                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
                                 <input type="password" placeholder="PASSWORD" className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase" />
                             </div>
-                            
-                            <button className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px]  tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
+
+                            <button className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px] tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
                                 Log In
                             </button>
                         </form>
@@ -275,18 +303,18 @@ const MusicApp = () => {
 
             {/* UPLOAD MUSIC MODAL WITH CLICK-OUTSIDE TO CLOSE */}
             {isUploadOpen && (
-                <div 
+                <div
                     className="fixed inset-0 bg-black/60 backdrop-blur-xl z-[1000] flex items-center justify-center p-4 transition-all duration-300"
                     onClick={() => setIsUploadOpen(false)}
                 >
-                    <div 
+                    <div
                         className="bg-[#0a0a0a] w-full max-w-md rounded-[2.5rem] border border-white/10 p-8 relative shadow-2xl animate-in fade-in zoom-in duration-300"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button onClick={() => setIsUploadOpen(false)} className="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">
                             <X size={24} />
                         </button>
-                        
+
                         <div className="text-center mb-6">
                             <div className="w-16 h-16 bg-[#6366f1]/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#6366f1]/30 shadow-lg">
                                 <Upload size={32} className="text-[#6366f1]" />
@@ -298,43 +326,43 @@ const MusicApp = () => {
                         <form className="space-y-4" onSubmit={handleUploadSubmit}>
                             <div>
                                 <label className="block text-zinc-500 text-[9px] font-black tracking-widest mb-2">Track Title</label>
-                                <input 
-                                    type="text" 
-                                    placeholder="E.G. NEON LIGHTS" 
+                                <input
+                                    type="text"
+                                    placeholder="E.G. NEON LIGHTS"
                                     value={uploadTitle}
                                     onChange={(e) => setUploadTitle(e.target.value)}
-                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase" 
+                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest  mb-2">Artist Name</label>
-                                <input 
-                                    type="text" 
-                                    placeholder="YOUR ARTIST NAME" 
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest mb-2">Artist Name</label>
+                                <input
+                                    type="text"
+                                    placeholder="YOUR ARTIST NAME"
                                     value={uploadArtist}
                                     onChange={(e) => setUploadArtist(e.target.value)}
-                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase" 
+                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 outline-none focus:border-[#6366f1]/50 transition-all text-[11px] font-bold tracking-widest uppercase"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest  mb-2">Audio File</label>
+                                <label className="block text-zinc-500 text-[9px] font-black tracking-widest mb-2">Audio File</label>
                                 <label className="group flex flex-col items-center justify-center w-full h-32 bg-white/5 border-2 border-dashed border-white/10 hover:border-[#6366f1]/50 rounded-2xl cursor-pointer p-4 transition-all text-center">
                                     <Music size={24} className="text-zinc-500 group-hover:text-[#6366f1] mb-2 transition-colors" />
-                                    <span className="text-[10px] font-bold tracking-wider  text-zinc-400 group-hover:text-white transition-colors truncate max-w-full">
+                                    <span className="text-[10px] font-bold tracking-wider text-zinc-400 group-hover:text-white transition-colors truncate max-w-full">
                                         {selectedFile ? selectedFile.name : "Select or Drop Audio (MP3, WAV)"}
                                     </span>
-                                    <input 
-                                        type="file" 
-                                        accept="audio/*" 
-                                        onChange={handleFileChange} 
-                                        className="hidden" 
+                                    <input
+                                        type="file"
+                                        accept="audio/*"
+                                        onChange={handleFileChange}
+                                        className="hidden"
                                     />
                                 </label>
                             </div>
-                            
-                            <button type="submit" className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px]  tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
+
+                            <button type="submit" className="w-full bg-white text-black font-black py-4 rounded-2xl text-[11px] tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300 shadow-lg mt-4">
                                 Share Track
                             </button>
                         </form>
@@ -351,7 +379,7 @@ const MusicApp = () => {
                 <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-2 cursor-pointer" onClick={() => handleNavClick('discover')}>
                         <Music size={24} className="text-[#6366f1]" />
-                        <span className="font-black text-xl italic tracking-tighter ">Beatstream</span>
+                        <span className="font-black text-xl italic tracking-tighter">Beatstream</span>
                     </div>
                     <button className="md:hidden text-zinc-400 hover:text-white" onClick={() => setIsSidebarOpen(false)}>
                         <X size={24} />
@@ -361,13 +389,13 @@ const MusicApp = () => {
                 <nav className="flex flex-col gap-4 flex-1">
                     <button onClick={() => handleNavClick('library')} className={`flex items-center gap-3 transition-colors ${view === 'library' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}>
                         <LibraryIcon size={16} />
-                        <span className="font-bold text-[13px] tracking-widest ">Library</span>
+                        <span className="font-bold text-[13px] tracking-widest">Library</span>
                     </button>
                     <button onClick={() => handleNavClick('history')} className={`flex items-center gap-3 transition-colors ${view === 'history' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}>
                         <History size={16} />
                         <span className="font-bold text-[13px] tracking-widest">History</span>
                     </button>
-                    
+
                     <button onClick={() => handleNavClick('discover')} className="mt-2 flex items-center justify-center gap-2 bg-white text-black py-2.5 px-6 rounded-xl font-black text-[11px] uppercase tracking-[0.2em] hover:bg-[#6366f1] hover:text-white transition-all duration-300">
                         <Zap size={14} fill="currentColor" /> Explore
                     </button>
@@ -399,7 +427,7 @@ const MusicApp = () => {
                                 <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-400 group-hover:bg-zinc-700 group-hover:text-white transition-colors">
                                     <Plus size={16} />
                                 </div>
-                                <span className="text-[11px] font-black  tracking-[0.15em] text-zinc-300 group-hover:text-white">Playlists</span>
+                                <span className="text-[11px] font-black tracking-[0.15em] text-zinc-300 group-hover:text-white">Playlists</span>
                             </div>
                         </button>
 
@@ -408,7 +436,7 @@ const MusicApp = () => {
                             <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-white">
                                 <Upload size={16} />
                             </div>
-                            <span className="text-[11px] font-black  tracking-[0.15em] text-white">Upload Music</span>
+                            <span className="text-[11px] font-black tracking-[0.15em] text-white">Upload Music</span>
                         </button>
                     </div>
                 </nav>
@@ -423,11 +451,11 @@ const MusicApp = () => {
 
                     <div className="flex-1 min-w-0 max-w-2xl relative mr-2 md:mr-4" ref={searchRef}>
                         <Search className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={16} />
-                        <input 
-                            type="text" 
-                            className="w-full bg-[#111111] rounded-2xl py-2 md:py-3 px-10 md:px-12 outline-none border border-white/5 focus:border-[#6366f1]/40 transition-all text-[14px] md:text-base" 
-                            placeholder="Search..." 
-                            value={searchQuery} 
+                        <input
+                            type="text"
+                            className="w-full bg-[#111111] rounded-2xl py-2 md:py-3 px-10 md:px-12 outline-none border border-white/5 focus:border-[#6366f1]/40 transition-all text-[14px] md:text-base"
+                            placeholder="Search..."
+                            value={searchQuery}
                             onChange={(e) => { setSearchQuery(e.target.value); setShouldShowSuggestions(true); }}
                             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                         />
@@ -444,7 +472,7 @@ const MusicApp = () => {
                                         <img src={track.album.cover_small} className="w-10 h-10 rounded-lg" alt="" />
                                         <div className="flex flex-col text-left">
                                             <span className="text-sm font-black text-white">{track.title}</span>
-                                            <span className="text-[10px] font-bold text-zinc-500 ">{track.artist.name}</span>
+                                            <span className="text-[10px] font-bold text-zinc-500">{track.artist.name}</span>
                                         </div>
                                     </div>
                                 ))}
@@ -453,10 +481,10 @@ const MusicApp = () => {
                     </div>
 
                     <div className="flex items-center gap-2 md:gap-8 shrink-0 px-1">
-                        <button onClick={handleInstallClick} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px]  tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
+                        <button onClick={handleInstallClick} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px] tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
                             Install
                         </button>
-                        <button onClick={() => setIsLoginOpen(true)} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px]  tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
+                        <button onClick={() => setIsLoginOpen(true)} className="text-white hover:text-[#6366f1] transition-colors font-black text-[9px] md:text-[11px] tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
                             Log In
                         </button>
                         <button className="bg-white text-black px-3 md:px-6 py-1.5 md:py-2 rounded-full font-black text-[9px] md:text-[11px] hover:bg-[#6366f1] hover:text-white transition-all tracking-wider md:tracking-[0.2em] whitespace-nowrap shrink-0">
@@ -475,7 +503,7 @@ const MusicApp = () => {
                         <h2 className="text-[40px] md:text-[60px] font-black italic tracking-tighter capitalize leading-none">
                             {view === 'library' ? 'My Library' : view === 'history' ? 'History' : 'Discover'}
                         </h2>
-                        
+
                         {view === 'library' && favorites.length > 0 && (
                             <button onClick={clearLibrary} className="flex items-center gap-2 px-4 py-2 bg-[#6366f1]/10 text-[#6366f1] rounded-full border border-[#6366f1]/20 text-[10px] font-black uppercase mb-1 md:mb-2 transition-transform hover:scale-105 active:scale-95">
                                 <Trash2 size={14} /> CLEAR ALL
@@ -501,7 +529,7 @@ const MusicApp = () => {
                                 <div key={track.id} className="bg-[#111111]/40 p-4 rounded-[2.5rem] border border-white/5 group relative transition-all hover:bg-white/5">
                                     <div className="relative mb-5 aspect-square rounded-[2rem] overflow-hidden">
                                         <img src={track.album?.cover_medium} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" alt="" />
-                                        <button 
+                                        <button
                                             onClick={() => {
                                                 if (playingTrack?.id === track.id) {
                                                     isPaused ? audioRef.current.play() : audioRef.current.pause();
@@ -522,7 +550,7 @@ const MusicApp = () => {
                                     <div className="flex justify-between items-start px-1">
                                         <div className="truncate text-left flex-1">
                                             <h3 className="font-black truncate text-sm text-white mb-1">{track.title}</h3>
-                                            <p className="text-[10px] text-zinc-500  font-black tracking-widest">{track.artist?.name}</p>
+                                            <p className="text-[10px] text-zinc-500 font-black tracking-widest">{track.artist?.name}</p>
                                         </div>
                                         <div className="flex flex-col items-center gap-3">
                                             <Heart size={18} onClick={(e) => { e.stopPropagation(); toggleFavorite(track); }} className={`cursor-pointer transition-colors ${favorites.some(f => f.id === track.id) ? "text-[#6366f1] fill-[#6366f1]" : "text-zinc-700 hover:text-white"}`} />
@@ -532,24 +560,33 @@ const MusicApp = () => {
                                         </div>
                                     </div>
 
-                                  {activeMenu === track.id && (
-    <div className="absolute top-[70%] right-4 w-40 bg-[#0a0a0a] border border-white/10 rounded-2xl p-2 z-[150] shadow-2xl animate-in fade-in zoom-in duration-200">
-        <button>
-            ...
-        </button>
+                                    {activeMenu === track.id && (
+                                        <div className="absolute top-[70%] right-4 w-40 bg-[#0a0a0a] border border-white/10 rounded-2xl p-2 z-[150] shadow-2xl animate-in fade-in zoom-in duration-200">
+                                            <button>
+                                                ...
+                                            </button>
 
-        <div className="h-[1px] bg-white/5 my-1" />
+                                            <div className="h-[1px] bg-white/5 my-1" />
 
-        <div>
-            Speed
-        </div>
+                                            <div>
+                                                Speed
+                                            </div>
 
-        <div>
-            {[0.5, 1, 1.5].map(...)}
-        </div>
-    </div>
-)}
-
+                                            <div className="flex flex-col gap-1">
+                                                {[0.5, 1, 1.5].map((speed) => (
+                                                    <button
+                                                        key={speed}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            changeSpeed(speed);
+                                                        }}
+                                                        className={`w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${playbackRate === speed ? 'text-white bg-white/10' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                                                    >
+                                                        {speed}x
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
                                     )}
                                 </div>
                             ))}
