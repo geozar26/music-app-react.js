@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import { Search, Play, Heart, Music, Library as LibraryIcon, MoreVertical, ChevronLeft, Pause, History, X, Zap, Trash2, Menu, Plus, Upload, User, Lock } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+
 import {
     Search,
     Play,
@@ -12,7 +13,6 @@ import {
     Pause,
     History,
     X,
-    Download,
     Zap,
     Trash2,
     Menu,
@@ -21,6 +21,7 @@ import {
     User,
     Lock
 } from 'lucide-react';
+
 import axios from 'axios';
 
 // The API key stays on the server in Vercel's RAPIDAPI_KEY environment variable.
@@ -28,7 +29,6 @@ const fetchDeezer = (query) =>
     axios.get('/api/deezer', {
         params: { q: query }
     });
-
 const MusicApp = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [suggestions, setSuggestions] = useState([]);
